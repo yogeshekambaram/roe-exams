@@ -1,6 +1,6 @@
 ---
 name: roe-spec-solver
-description: Solve TDS ROE "deterministic certificate" questions — a long exact spec plus a private data artifact, answered as strict JSON (often with an FNV-1a hash). Use for cache simulations, Unicode/ledger forensics, raster+routing tasks, log reconstruction, or any "produce a certificate" question.
+description: Solve TDS ROE "deterministic certificate" questions — a long exact spec plus a private data artifact, answered as strict JSON (often with an FNV-1a hash). Use for cache simulations, Unicode/ledger forensics, raster+routing tasks, log reconstruction, or any "produce a certificate" question. Short one-number data questions (CSV sums, SQL, MST, shortest path, region) → roe-data-analysis.
 ---
 
 # ROE spec solver
@@ -68,6 +68,9 @@ State = `(node, prev_edge, checkpoint_done)`. When an edge is blocked at time t,
 
 ### HTTP shared-cache simulator skeleton
 Entry key = `(uri, tuple((name.lower(), request_value) for name in vary))`. Per request: find the matching entry → fresh? (and no request no-cache) → hit. Else forward: conditional if the entry has an ETag → 304 (refresh stored_at, etag, lifetime) or 200 (remove old match, store unless no-store/private, and only if max-age/s-maxage is present; s-maxage overrides). Unsafe methods: 204, then invalidate all variants of that exact URI.
+
+### Point-in-region, graphs, CSV/SQL one-number questions
+These moved to the `roe-data-analysis` skill. Use that skill for them.
 
 ## Final answer format
 ```

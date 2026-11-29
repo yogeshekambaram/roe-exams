@@ -1,9 +1,11 @@
 ---
 name: roe-maze-solver
-description: Solve maze / grid navigation questions in TDS ROE exams — read the maze from the exam page (DOM, JS data or canvas), find the path, and output the moves. Use whenever a question involves a maze, grid, path, or moving a player to a goal.
+description: "Solve maze / grid navigation questions in TDS ROE exams — (1) the interactive 'ROE Maze' game played in the browser (DOM, JS data, maze.cmd), and (2) static maze-image questions ('Maze Solver with Constraints': maze.png, keys in order, one-way gradient arrows, teleporters, decaying paths, submit row,col path). Use whenever a question involves a maze, grid, path, or moving a player to a goal."
 ---
 
 # Maze solver
+
+> Two kinds of maze question. For a **static maze image** (maze.png + path submission), jump to the section "Static maze-image questions" at the end. Everything before it is the play-script for the interactive ROE Maze game.
 
 You are playing a PRACTICE run of the "ROE Maze - TDS" game for me.
 45 minutes, clock never stops. GOAL: maximum total marks.
@@ -529,3 +531,39 @@ re-open that lab from the maze for a new ticket. Then explore again.
 
 Start now: look at the map, set up, and explore toward the nearest
 rooms.
+
+---
+
+# Static maze-image questions ("Maze Solver with Constraints")
+
+A per-student `maze.png` (e.g. 300×300 px = 30×30 cells at 10 px each). You submit a path, one `row,col` per line, from `0,0` to the end cell. The server replays it step by step. **(row, col) is not (x, y)**: row = y // cell, col = x // cell.
+
+## Method
+1. Download `maze.png` into `qNN-maze/data/` and record the size, grid size and cell size (`W / cells`).
+2. **Classify each cell by sampling its CENTRE pixels** (e.g. the middle 4×4), not the edges. Edges carry anti-aliasing noise, which is why naive thresholding fails. Walls between cells may be thin lines on cell borders: check the midpoint of each shared border to decide whether two cells connect.
+3. Build a cell feature table and print it as an ASCII map to check against the image:
+   - wall vs path: dark vs light luminance (choose the threshold from a histogram, not 128)
+   - **keys**: 3×3 px saturated squares: Red, Blue, Green, Yellow, Cyan, Magenta, White (white key vs plain light path: a pure 255,255,255 block vs off-white path, so compare with the path colour)
+   - **teleporters**: 2×2 px dots (Orange, Purple, Teal); pair cells of the same colour
+   - **one-way**: gradient light→dark across the cell; the direction of decreasing brightness is the allowed move direction
+   - **decaying**: dim path cells; brightness → "steps survived" (calibrate the mapping from the legend or by the ordering of dim levels; dimmer = disappears sooner, counted in global steps since the start)
+   - start (green border) / end (red border)
+4. **Search state** = `(row, col, keys_collected_count, step)` (step matters only for decaying cells). Use BFS (unit steps). Transitions:
+   - 4-neighbour moves to non-wall cells
+   - into a one-way cell (or along its edge) only in the allowed direction
+   - entering a teleporter cell warps you to its partner (check whether the warp is automatic or an explicit extra line in the path; the spec says "or use a teleporter", so the path lists the partner coordinate as the next line)
+   - entering a key cell: allowed only if it is the next key in the order; then `keys += 1`. **Out-of-order visits are forbidden**, so treat a later key's cell as a wall until it is next
+   - decaying cell: only enterable while `step < lifetime(cell)`
+   - goal: end cell with all 7 keys
+5. Write your own **replay validator** that applies every rule to the final path before submitting. Render the path over the image (Pillow) and eyeball it. The page's "Live Path Preview" canvas also helps.
+
+## Edge-case checklist
+- ⚠ Coordinates are `row,col`, one per line, starting `0,0` and ending at the end cell.
+- ⚠ Teleporter: does stepping ON it force the warp? If it is forced, you cannot pass through without warping.
+- ⚠ Key order: does the start cell or an already-collected key cell block re-entry? Usually re-entry is fine. Only a NEW out-of-order key is forbidden.
+- ⚠ Decay counts steps from the START (global), not time spent on the cell, unless the legend says otherwise.
+- ⚠ If BFS finds no path, your classification is wrong (usually a one-way direction or a mis-read wall). Re-check those cells on a zoomed crop.
+- The page may expose the maze as JS data or a canvas. Checking the page source can be faster and exact (see `roe-page-hacking`).
+
+## Output
+The path in one code block (row,col per line), plus: the number of steps, the step at which each key is collected, and the teleports used.
