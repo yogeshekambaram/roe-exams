@@ -1,0 +1,101 @@
+{
+  "probe_deliveries": [
+    {
+      "request_id": "R02",
+      "body_version": "delta-ayhv9u8j-r1",
+      "source": "cache"
+    },
+    {
+      "request_id": "R05",
+      "body_version": "delta-ayhv9u8j-r1",
+      "source": "origin-304"
+    },
+    {
+      "request_id": "R06",
+      "body_version": "delta-ayhv9u8j-r1",
+      "source": "origin-304"
+    },
+    {
+      "request_id": "R08",
+      "body_version": "kestrel-ayhv9u8j-r1",
+      "source": "cache"
+    },
+    {
+      "request_id": "R09",
+      "body_version": "aurora-ayhv9u8j-r1",
+      "source": "origin-200"
+    },
+    {
+      "request_id": "R10",
+      "body_version": "helix-ayhv9u8j-r1",
+      "source": "origin-200"
+    },
+    {
+      "request_id": "R13",
+      "body_version": "delta-ayhv9u8j-r1",
+      "source": "origin-304"
+    },
+    {
+      "request_id": "R14",
+      "body_version": "delta-ayhv9u8j-r2",
+      "source": "origin-200"
+    },
+    {
+      "request_id": "R15",
+      "body_version": "delta-ayhv9u8j-r2",
+      "source": "origin-200"
+    },
+    {
+      "request_id": "R16",
+      "body_version": "delta-ayhv9u8j-r2",
+      "source": "cache"
+    },
+    {
+      "request_id": "R17",
+      "body_version": "kestrel-ayhv9u8j-r1",
+      "source": "origin-304"
+    },
+    {
+      "request_id": "R20",
+      "body_version": "delta-ayhv9u8j-r2",
+      "source": "origin-200"
+    },
+    {
+      "request_id": "R22",
+      "body_version": "delta-ayhv9u8j-r2",
+      "source": "cache"
+    },
+    {
+      "request_id": "R24",
+      "body_version": "kestrel-ayhv9u8j-r1",
+      "source": "origin-200"
+    },
+    {
+      "request_id": "R25",
+      "body_version": "kestrel-ayhv9u8j-r1",
+      "source": "cache"
+    },
+    {
+      "request_id": "R28",
+      "body_version": "delta-ayhv9u8j-r2",
+      "source": "origin-200"
+    },
+    {
+      "request_id": "R30",
+      "body_version": "delta-ayhv9u8j-r2",
+      "source": "origin-304"
+    },
+    {
+      "request_id": "R31",
+      "body_version": "delta-ayhv9u8j-r3",
+      "source": "origin-200"
+    },
+    {
+      "request_id": "R35",
+      "body_version": "delta-ayhv9u8j-r3",
+      "source": "cache"
+    }
+  ],
+  "origin_request_count": 26,
+  "final_cache_digest": "fnv1a32:04c53ed1"
+}

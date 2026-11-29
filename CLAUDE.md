@@ -12,3 +12,14 @@ This folder is for solving IITM TDS ROE (Remote Online Exam) questions.
 - Always paste the full question text into `spec.md` before solving. The spec overrides general knowledge.
 - Print the final answer in a single code block, ready to paste into the exam, then list the assumptions to verify.
 - Remind me to press Check and Save often. Only the last save counts.
+
+## Exam workflow
+When I give an exam link:
+1. Open it in Chrome (I'm logged in). List every question with its marks.
+2. Create one folder per question: <exam-name>/qNN-<slug>/
+3. Save the full question text to spec.md and any downloads to data/.
+4. Solve questions one by one, highest marks first, using the matching roe-* skill.
+5. Save the final answer as answer.json (JSON answers) or answer.txt / answer.md (text answers).
+6. After each question, tell me: folder, answer file, confidence, and what to double-check.
+7. Keep a summary table in <exam-name>/STATUS.md: question, marks, status, answer file.
+8. Never type into or submit the exam page. I paste answers and press Check/Save myself.

@@ -1,0 +1,461 @@
+{
+  "model": "TDS-RFC9111-SUBSET-1",
+  "cache": {
+    "kind": "one-shared-cache",
+    "initial_entries": []
+  },
+  "origin_version_schedule": {
+    "/cache-lab/delta/briefing.json": [
+      {
+        "effective_at": 1794729727,
+        "body_version": "delta-ayhv9u8j-r1",
+        "response_headers": {
+          "cache-control": "public, max-age=19, s-maxage=7",
+          "etag": "\"ayhv9u8j-a1\"",
+          "vary": "accept-language, x-view"
+        }
+      },
+      {
+        "effective_at": 1794729740,
+        "body_version": "delta-ayhv9u8j-r2",
+        "response_headers": {
+          "cache-control": "public, max-age=19, s-maxage=7",
+          "etag": "\"ayhv9u8j-a2\"",
+          "vary": "accept-language, x-view"
+        }
+      },
+      {
+        "effective_at": 1794729757,
+        "body_version": "delta-ayhv9u8j-r3",
+        "response_headers": {
+          "cache-control": "public, max-age=19, s-maxage=7",
+          "etag": "\"ayhv9u8j-a3\"",
+          "vary": "accept-language, x-view"
+        }
+      }
+    ],
+    "/cache-lab/kestrel/index.json": [
+      {
+        "effective_at": 1794729727,
+        "body_version": "kestrel-ayhv9u8j-r1",
+        "response_headers": {
+          "cache-control": "public, max-age=16",
+          "etag": "\"ayhv9u8j-b1\""
+        }
+      }
+    ],
+    "/cache-lab/aurora/pulse.json": [
+      {
+        "effective_at": 1794729727,
+        "body_version": "aurora-ayhv9u8j-r1",
+        "response_headers": {
+          "cache-control": "no-store",
+          "etag": "\"ayhv9u8j-n1\""
+        }
+      },
+      {
+        "effective_at": 1794729752,
+        "body_version": "aurora-ayhv9u8j-r2",
+        "response_headers": {
+          "cache-control": "no-store",
+          "etag": "\"ayhv9u8j-n2\""
+        }
+      }
+    ],
+    "/cache-lab/helix/profile.json": [
+      {
+        "effective_at": 1794729727,
+        "body_version": "helix-ayhv9u8j-r1",
+        "response_headers": {
+          "cache-control": "private, max-age=60",
+          "etag": "\"ayhv9u8j-p1\""
+        }
+      },
+      {
+        "effective_at": 1794729753,
+        "body_version": "helix-ayhv9u8j-r2",
+        "response_headers": {
+          "cache-control": "private, max-age=60",
+          "etag": "\"ayhv9u8j-p2\""
+        }
+      }
+    ]
+  },
+  "timeline": [
+    {
+      "request_id": "R01",
+      "at": 1794729727,
+      "method": "GET",
+      "uri": "/cache-lab/delta/briefing.json",
+      "headers": {
+        "accept-language": "ja-JP",
+        "x-view": "expanded"
+      },
+      "probe": false
+    },
+    {
+      "request_id": "R02",
+      "at": 1794729728,
+      "method": "GET",
+      "uri": "/cache-lab/delta/briefing.json",
+      "headers": {
+        "accept-language": "ja-JP",
+        "x-view": "expanded"
+      },
+      "probe": true
+    },
+    {
+      "request_id": "R03",
+      "at": 1794729729,
+      "method": "GET",
+      "uri": "/cache-lab/delta/briefing.json",
+      "headers": {
+        "accept-language": "en-IN",
+        "x-view": "expanded"
+      },
+      "probe": false
+    },
+    {
+      "request_id": "R04",
+      "at": 1794729730,
+      "method": "GET",
+      "uri": "/cache-lab/delta/briefing.json",
+      "headers": {
+        "accept-language": "ja-JP",
+        "x-view": "compact"
+      },
+      "probe": false
+    },
+    {
+      "request_id": "R05",
+      "at": 1794729731,
+      "method": "GET",
+      "uri": "/cache-lab/delta/briefing.json",
+      "headers": {
+        "accept-language": "ja-JP",
+        "x-view": "expanded",
+        "cache-control": "no-cache"
+      },
+      "probe": true
+    },
+    {
+      "request_id": "R06",
+      "at": 1794729732,
+      "method": "GET",
+      "uri": "/cache-lab/delta/briefing.json",
+      "headers": {
+        "accept-language": "ja-JP",
+        "x-view": "expanded",
+        "cache-control": "no-cache"
+      },
+      "probe": true
+    },
+    {
+      "request_id": "R07",
+      "at": 1794729733,
+      "method": "GET",
+      "uri": "/cache-lab/kestrel/index.json",
+      "headers": {},
+      "probe": false
+    },
+    {
+      "request_id": "R08",
+      "at": 1794729734,
+      "method": "GET",
+      "uri": "/cache-lab/kestrel/index.json",
+      "headers": {},
+      "probe": true
+    },
+    {
+      "request_id": "R09",
+      "at": 1794729735,
+      "method": "GET",
+      "uri": "/cache-lab/aurora/pulse.json",
+      "headers": {},
+      "probe": true
+    },
+    {
+      "request_id": "R10",
+      "at": 1794729736,
+      "method": "GET",
+      "uri": "/cache-lab/helix/profile.json",
+      "headers": {},
+      "probe": true
+    },
+    {
+      "request_id": "R11",
+      "at": 1794729737,
+      "method": "GET",
+      "uri": "/cache-lab/aurora/pulse.json",
+      "headers": {},
+      "probe": false
+    },
+    {
+      "request_id": "R12",
+      "at": 1794729738,
+      "method": "GET",
+      "uri": "/cache-lab/helix/profile.json",
+      "headers": {},
+      "probe": false
+    },
+    {
+      "request_id": "R13",
+      "at": 1794729739,
+      "method": "GET",
+      "uri": "/cache-lab/delta/briefing.json",
+      "headers": {
+        "accept-language": "en-IN",
+        "x-view": "expanded"
+      },
+      "probe": true
+    },
+    {
+      "request_id": "R14",
+      "at": 1794729740,
+      "method": "GET",
+      "uri": "/cache-lab/delta/briefing.json",
+      "headers": {
+        "accept-language": "ja-JP",
+        "x-view": "compact"
+      },
+      "probe": true
+    },
+    {
+      "request_id": "R15",
+      "at": 1794729741,
+      "method": "GET",
+      "uri": "/cache-lab/delta/briefing.json",
+      "headers": {
+        "accept-language": "ja-JP",
+        "x-view": "expanded"
+      },
+      "probe": true
+    },
+    {
+      "request_id": "R16",
+      "at": 1794729742,
+      "method": "GET",
+      "uri": "/cache-lab/delta/briefing.json",
+      "headers": {
+        "accept-language": "ja-JP",
+        "x-view": "expanded"
+      },
+      "probe": true
+    },
+    {
+      "request_id": "R17",
+      "at": 1794729743,
+      "method": "GET",
+      "uri": "/cache-lab/kestrel/index.json",
+      "headers": {
+        "cache-control": "no-cache"
+      },
+      "probe": true
+    },
+    {
+      "request_id": "R18",
+      "at": 1794729744,
+      "method": "GET",
+      "uri": "/cache-lab/kestrel/index.json",
+      "headers": {},
+      "probe": false
+    },
+    {
+      "request_id": "R19",
+      "at": 1794729745,
+      "method": "POST",
+      "uri": "/cache-lab/delta/briefing.json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "probe": false
+    },
+    {
+      "request_id": "R20",
+      "at": 1794729746,
+      "method": "GET",
+      "uri": "/cache-lab/delta/briefing.json",
+      "headers": {
+        "accept-language": "ja-JP",
+        "x-view": "expanded"
+      },
+      "probe": true
+    },
+    {
+      "request_id": "R21",
+      "at": 1794729747,
+      "method": "GET",
+      "uri": "/cache-lab/delta/briefing.json",
+      "headers": {
+        "accept-language": "en-IN",
+        "x-view": "expanded"
+      },
+      "probe": false
+    },
+    {
+      "request_id": "R22",
+      "at": 1794729748,
+      "method": "GET",
+      "uri": "/cache-lab/delta/briefing.json",
+      "headers": {
+        "accept-language": "ja-JP",
+        "x-view": "expanded"
+      },
+      "probe": true
+    },
+    {
+      "request_id": "R23",
+      "at": 1794729749,
+      "method": "PUT",
+      "uri": "/cache-lab/kestrel/index.json",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "probe": false
+    },
+    {
+      "request_id": "R24",
+      "at": 1794729750,
+      "method": "GET",
+      "uri": "/cache-lab/kestrel/index.json",
+      "headers": {},
+      "probe": true
+    },
+    {
+      "request_id": "R25",
+      "at": 1794729751,
+      "method": "GET",
+      "uri": "/cache-lab/kestrel/index.json",
+      "headers": {},
+      "probe": true
+    },
+    {
+      "request_id": "R26",
+      "at": 1794729752,
+      "method": "GET",
+      "uri": "/cache-lab/aurora/pulse.json",
+      "headers": {},
+      "probe": false
+    },
+    {
+      "request_id": "R27",
+      "at": 1794729753,
+      "method": "GET",
+      "uri": "/cache-lab/helix/profile.json",
+      "headers": {},
+      "probe": false
+    },
+    {
+      "request_id": "R28",
+      "at": 1794729754,
+      "method": "GET",
+      "uri": "/cache-lab/delta/briefing.json",
+      "headers": {
+        "accept-language": "de-DE"
+      },
+      "probe": true
+    },
+    {
+      "request_id": "R29",
+      "at": 1794729755,
+      "method": "GET",
+      "uri": "/cache-lab/delta/briefing.json",
+      "headers": {
+        "accept-language": "de-DE"
+      },
+      "probe": false
+    },
+    {
+      "request_id": "R30",
+      "at": 1794729756,
+      "method": "GET",
+      "uri": "/cache-lab/delta/briefing.json",
+      "headers": {
+        "accept-language": "de-DE",
+        "cache-control": "no-cache"
+      },
+      "probe": true
+    },
+    {
+      "request_id": "R31",
+      "at": 1794729757,
+      "method": "GET",
+      "uri": "/cache-lab/delta/briefing.json",
+      "headers": {
+        "accept-language": "en-IN",
+        "x-view": "expanded"
+      },
+      "probe": true
+    },
+    {
+      "request_id": "R32",
+      "at": 1794729758,
+      "method": "GET",
+      "uri": "/cache-lab/delta/briefing.json",
+      "headers": {
+        "accept-language": "en-IN",
+        "x-view": "expanded"
+      },
+      "probe": false
+    },
+    {
+      "request_id": "R33",
+      "at": 1794729759,
+      "method": "DELETE",
+      "uri": "/cache-lab/delta/briefing.json",
+      "headers": {},
+      "probe": false
+    },
+    {
+      "request_id": "R34",
+      "at": 1794729760,
+      "method": "GET",
+      "uri": "/cache-lab/delta/briefing.json",
+      "headers": {
+        "accept-language": "ja-JP",
+        "x-view": "compact"
+      },
+      "probe": false
+    },
+    {
+      "request_id": "R35",
+      "at": 1794729761,
+      "method": "GET",
+      "uri": "/cache-lab/delta/briefing.json",
+      "headers": {
+        "accept-language": "ja-JP",
+        "x-view": "compact"
+      },
+      "probe": true
+    },
+    {
+      "request_id": "R36",
+      "at": 1794729762,
+      "method": "GET",
+      "uri": "/cache-lab/kestrel/index.json",
+      "headers": {},
+      "probe": false
+    }
+  ],
+  "probe_request_ids": [
+    "R02",
+    "R05",
+    "R06",
+    "R08",
+    "R09",
+    "R10",
+    "R13",
+    "R14",
+    "R15",
+    "R16",
+    "R17",
+    "R20",
+    "R22",
+    "R24",
+    "R25",
+    "R28",
+    "R30",
+    "R31",
+    "R35"
+  ]
+}
